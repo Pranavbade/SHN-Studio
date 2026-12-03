@@ -1,0 +1,258 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>SHN Studio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Work+Sans:wght@400;500;600&family=Caveat:wght@700&display=swap">
+<style>
+/* Layout: workshop table. Big uneven headline over a draggable 3D bench, folder-like services, pinned work, notebook blog. One deliberate light look. */
+:root{--bg:#dedccd;--paper:#f6f4ea;--ink:#201e18;--muted:#555145;--line:#201e18;--tomato:#c93a22;--mustard:#efbb2c;--leaf:#2f5d3a;--rose:#eaa99a;
+--d:"Young Serif",Georgia,serif;--b:"Work Sans",system-ui,sans-serif;--h:"Caveat","Comic Sans MS",cursive}
+html{scroll-behavior:smooth}
+main{display:block;overflow-x:clip}
+body{background:var(--bg) radial-gradient(rgba(32,30,24,.13) 1px,transparent 1.3px) 0 0/18px 18px;color:var(--ink);font:400 1.0625rem/1.65 var(--b)}
+*{box-sizing:border-box}
+.wrap{max-width:72rem;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem 1.5rem;padding-block:1.1rem}
+.logo{font:1.5rem var(--d);color:var(--ink);text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:1.4rem}nav a{color:var(--ink);font-weight:500;text-decoration:none}nav a:hover{text-decoration:underline wavy var(--tomato);text-underline-offset:6px}
+section{padding-block:5rem;scroll-margin-top:1rem}
+h1,h2,h3{font-family:var(--d);font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.7rem,7.4vw,5.8rem);max-width:13ch}h2{font-size:clamp(2.1rem,4.6vw,3.4rem)}h3{font-size:1.45rem}
+p{margin:0;max-width:60ch}.lede{font-size:1.18rem;color:var(--muted)}
+.hand{font:700 1.45rem/1.15 var(--h);color:var(--tomato)}
+.scrawl{position:relative;display:inline-block}.scrawl svg{position:absolute;left:0;bottom:-.18em;width:100%;height:.28em;overflow:visible}
+.btn{display:inline-block;background:var(--tomato);color:#fff;border:2px solid var(--line);border-radius:14px 9px 15px 8px;padding:.75rem 1.35rem;font:600 1rem var(--b);text-decoration:none;cursor:pointer;box-shadow:4px 4px 0 var(--line);transition:transform .12s,box-shadow .12s}
+.btn.alt{background:var(--paper);color:var(--ink)}.btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--line)}
+:focus-visible{outline:3px dashed var(--leaf);outline-offset:3px}
+.stack{display:flex;flex-direction:column;gap:1.4rem;align-items:flex-start;min-width:0}
+.row{display:flex;flex-wrap:wrap;gap:1rem}
+.hero{padding-block:2.5rem 4rem}
+.intro{display:grid;grid-template-columns:1.4fr 1fr;gap:2rem;align-items:end}.intro>*{min-width:0}
+.bench{margin-top:2.5rem;display:grid;grid-template-columns:1.55fr 1fr;border:2px solid var(--line);border-radius:26px 18px 28px 16px;background:var(--paper);box-shadow:9px 9px 0 var(--line);overflow:hidden}
+.stage{position:relative;min-height:27rem;background:var(--mustard);min-width:0;border-right:2px solid var(--line)}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}#scene:active{cursor:grabbing}
+.stage .hand{position:absolute;left:1.1rem;top:.8rem;color:var(--ink);transform:rotate(-3deg);pointer-events:none}
+.side{padding:1.5rem;display:flex;flex-direction:column;gap:1.1rem;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem}
+.chip{background:var(--paper);color:var(--ink);border:2px solid var(--line);border-radius:99px;padding:.35rem .9rem;font:600 .9rem var(--b);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.flow{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.85rem}
+.flow li{border-bottom:2px dashed rgba(32,30,24,.25);padding-bottom:.75rem}.flow li:last-child{border:0;padding:0}
+.flow strong{font:700 1.3rem var(--h);color:var(--leaf);display:block}.flow span{line-height:1.5;display:block}
+.head{display:flex;flex-direction:column;gap:.9rem;margin-bottom:3rem}
+.folders{display:grid;grid-template-columns:1fr 1fr;gap:3.2rem 2rem}
+.svc{position:relative;border:2px solid var(--line);border-radius:4px 20px 18px 18px;padding:1.8rem;background:var(--paper);box-shadow:7px 7px 0 var(--line);display:flex;flex-direction:column;gap:1rem;min-width:0}
+.svc::before{content:"";position:absolute;left:-2px;bottom:100%;width:42%;height:1.4rem;background:inherit;border:2px solid var(--line);border-bottom:0;border-radius:12px 22px 0 0}
+.svc.g{background:var(--leaf);color:#f6f4ea}.svc.r{background:var(--rose)}.svc.y{background:var(--mustard)}
+.svc ul{margin:0;padding-left:1.1rem}
+.link{background:none;border:0;padding:0;color:inherit;font:700 1.4rem var(--h);cursor:pointer;text-decoration:underline wavy;text-underline-offset:6px;align-self:flex-start;margin-top:auto}
+.mission{background:var(--ink);color:#f6f4ea;transform:rotate(-1deg);margin-block:1rem;border-block:6px solid var(--tomato)}
+.mission .wrap{transform:rotate(1deg);display:flex;flex-direction:column;gap:3rem}
+.mission h2{max-width:25ch}.mission .hand{color:var(--mustard)}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;counter-reset:s}
+.steps li{counter-increment:s;display:flex;flex-direction:column;gap:.5rem}
+.steps li::before{content:counter(s);width:3rem;height:3rem;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 32% 28%,#ffe08a,#efbb2c 55%,#a87c0c);color:#201e18;font:1.35rem var(--d);box-shadow:0 8px 12px rgba(0,0,0,.45)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem 1.8rem;margin-top:2.5rem;perspective:1100px}
+.work{position:relative;background:var(--paper);border:2px solid var(--line);border-radius:8px;padding:.75rem;display:flex;flex-direction:column;min-width:0;box-shadow:6px 8px 0 rgba(32,30,24,.85);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotate(var(--r,-1deg));transition:transform .18s ease-out;transform-style:preserve-3d}
+.work:nth-child(even){--r:1.2deg}.work:nth-child(3n){--r:-.4deg}
+.work::before{content:"";position:absolute;top:-.8rem;left:38%;width:5rem;height:1.5rem;background:rgba(239,187,44,.8);transform:rotate(-4deg) translateZ(30px)}
+.art{height:11rem;border-radius:4px;display:grid;place-items:center;background:var(--rose);perspective:600px;transform-style:preserve-3d}
+.work[data-c=auto] .art{background:#9db58c}.work[data-c=vis] .art{background:var(--mustard)}
+.iso{position:relative;width:6.5rem;height:6.5rem;transform:rotateX(56deg) rotateZ(-42deg);transform-style:preserve-3d}
+.iso i{position:absolute;inset:0;border:2px solid var(--line);border-radius:14px;background:var(--paper);box-shadow:-5px 5px 0 var(--line)}
+.iso i:nth-child(2){transform:translateZ(24px) scale(.82);background:var(--leaf)}.iso i:nth-child(3){transform:translateZ(48px) scale(.55);background:var(--tomato)}
+.work[data-c=auto] .iso i{border-radius:50%}.work[data-c=vis] .iso i:nth-child(3){border-radius:50%}
+.work .body{padding:1rem .4rem .4rem;display:flex;flex-direction:column;gap:.45rem;transform:translateZ(22px)}.work p{font-size:.98rem;color:var(--muted)}
+.tag{font:700 1.2rem var(--h);color:var(--tomato)}
+.notebook{background:var(--paper);border:2px solid var(--line);border-radius:6px 20px 20px 6px;box-shadow:9px 9px 0 var(--line);padding:.5rem 1.5rem .5rem 3.2rem;position:relative}
+.notebook::before{content:"";position:absolute;top:0;bottom:0;left:1.9rem;width:2px;background:var(--tomato)}
+.post{padding-block:1.5rem;border-bottom:2px dashed rgba(32,30,24,.25)}.post:last-child{border:0}
+.post summary{cursor:pointer;list-style:none;display:flex;flex-direction:column;gap:.35rem}.post summary::-webkit-details-marker{display:none}
+.more{font-weight:600;text-decoration:underline}.post[open] .more{display:none}
+.post .text{display:flex;flex-direction:column;gap:.9rem;margin-top:1rem}.post ul{margin:0;padding-left:1.2rem;max-width:60ch}
+.contact{display:grid;grid-template-columns:.8fr 1.2fr;gap:3rem;align-items:start}.contact>*{min-width:0}
+.sheet{background:var(--paper);border:2px solid var(--line);border-radius:18px 10px 22px 12px;box-shadow:9px 9px 0 var(--leaf);padding:1.6rem}
+form{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+label{display:flex;flex-direction:column;gap:.35rem;font-weight:600;font-size:.92rem;min-width:0}.full{grid-column:1/-1}
+input,select,textarea{width:100%;font:400 1rem var(--b);color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:9px 6px 10px 5px;padding:.7rem}
+#result{margin-top:1.5rem;display:flex;flex-direction:column;gap:.9rem;align-items:flex-start}#summary{min-height:13rem}
+.err{background:var(--rose);padding:.6rem .8rem;border-radius:8px}
+footer .wrap{border-top:2px solid var(--line);padding-block:2rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
+@media (max-width:860px){.intro,.bench,.contact,.folders,.grid{grid-template-columns:1fr}.stage{border-right:0;border-bottom:2px solid var(--line);min-height:21rem}.steps{grid-template-columns:1fr 1fr}section{padding-block:3.5rem}}
+@media (max-width:520px){form,.steps{grid-template-columns:1fr}.notebook{padding-left:2.4rem;padding-right:1rem}.notebook::before{left:1.2rem}.sheet{padding:1.1rem}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.work,.btn{transition:none}}
+</style>
+
+<header><div class="wrap">
+<a class="logo" href="#top">SHN Studio</a>
+<nav><a href="#services">Services</a><a href="#portfolio">Portfolio</a><a href="#blog">Blog</a><a href="#inquire">Inquire</a></nav>
+</div></header>
+
+<main id="top">
+<div class="wrap hero">
+ <div class="intro">
+  <h1>AI that does <span class="scrawl">real work<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8C48 2 96 11 140 6s48-3 58 0" fill="none" stroke="#c93a22" stroke-width="5" stroke-linecap="round"/></svg></span> for your business.</h1>
+  <div class="stack"><p class="lede">SHN Studio bridges the gap between complex AI technology and practical growth. We build custom web applications, automate daily workflows and produce visual content that converts, so your company can scale.</p>
+  <div class="row"><a class="btn" href="#inquire">Ask about our services</a><a class="btn alt" href="#portfolio">See sample work</a></div></div>
+ </div>
+ <div class="bench">
+  <div class="stage"><canvas id="scene" role="img" aria-label="3D models of an app window, two gears and a camera"></canvas><span class="hand" id="hint">drag to spin the table</span></div>
+  <div class="side">
+   <div class="chips" id="demoChips"><button class="chip" data-k="auto" aria-pressed="true">Automation</button><button class="chip" data-k="app" aria-pressed="false">Web app</button><button class="chip" data-k="vis" aria-pressed="false">Visual content</button></div>
+<ol class="flow" id="flow" aria-live="polite">
+   <li><strong>The problem</strong><span>New leads wait hours for a first reply.</span></li>
+   <li><strong>What AI does</strong><span>Reads each message, sorts it by intent and drafts a response.</span></li>
+   <li><strong>What your team does</strong><span>Reviews the draft, edits if needed and sends.</span></li>
+   <li><strong>The business result</strong><span>Faster follow-up without adding to anyone's day.</span></li>
+  </ol>
+ </div>
+</div>
+
+<section id="services"><div class="wrap">
+ <div class="head"><h2>How we help you scale</h2><p class="lede">Each service can stand alone. They work best when your application, your processes and your content support each other.</p></div>
+ <div class="folders"><article class="svc "><h3>Custom web applications</h3>
+  <p>Software shaped around how your business actually runs, with AI built in where it saves time or improves a decision.</p>
+  <ul><li>Client portals and internal dashboards</li><li>AI assistants over your own documents</li><li>Integrations with the tools you already use</li></ul><button class="link" data-s="Custom web application">Ask about web apps</button></article>
+<article class="svc g"><h3>Workflow automation</h3>
+  <p>We map the repetitive work your team does every day, then hand the predictable parts to reliable automations with people approving what matters.</p>
+  <ul><li>Lead intake and follow-up</li><li>Document and invoice processing</li><li>Reporting that assembles itself</li></ul><button class="link" data-s="Workflow automation">Ask about automation</button></article>
+<article class="svc r"><h3>High-impact visual content</h3>
+  <p>AI-assisted production with human art direction, built to earn attention and move a viewer toward action.</p>
+  <ul><li>Ad creative and campaign variations</li><li>Short-form video and motion</li><li>Product and brand imagery</li></ul><button class="link" data-s="Visual content">Ask about content</button></article>
+<article class="svc y"><h3>AI consulting</h3>
+  <p>Not sure where AI fits? We assess your processes and recommend what to build, what to buy and what to leave alone.</p>
+  <ul><li>Opportunity and readiness review</li><li>Tool selection</li><li>A prioritised roadmap</li></ul><button class="link" data-s="AI consulting">Ask about consulting</button></article>
+</div></div></section>
+
+<section class="mission"><div class="wrap">
+ <div class="stack"><span class="hand">why we exist</span><h2>Our mission is to empower businesses to scale through custom web applications, automated workflows and high-impact visual content.</h2></div>
+ <ol class="steps">
+  <li><h3>Understand</h3><p>We start with the business goal and the bottleneck in its way.</p></li>
+  <li><h3>Design</h3><p>We choose the simplest approach that solves it and define how success is measured.</p></li>
+  <li><h3>Build</h3><p>We ship in small pieces you can try, question and redirect.</p></li>
+  <li><h3>Scale</h3><p>We keep what proves its value and extend it to the next process.</p></li>
+ </ol>
+</div></section>
+
+<section id="portfolio"><div class="wrap">
+ <div class="head"><h2>Portfolio</h2><p class="lede">These are concept projects that show the kind of work we take on. They are not client case studies.</p></div>
+ <div class="chips" id="filters">
+  <button class="chip" data-f="all" aria-pressed="true">All</button><button class="chip" data-f="app" aria-pressed="false">Web apps</button><button class="chip" data-f="auto" aria-pressed="false">Automation</button><button class="chip" data-f="vis" aria-pressed="false">Visual content</button>
+ </div>
+ <div class="grid">
+  <article class="work" data-c="app"><div class="art" aria-hidden="true"><div class="iso"><i></i><i></i><i></i></div></div><div class="body"><span class="tag">Concept · Web app</span><h3>Client operations portal</h3><p>One place for a services firm's clients to share files, track progress and get answers from an assistant trained on project documents.</p></div></article>
+  <article class="work" data-c="auto"><div class="art" aria-hidden="true"><div class="iso"><i></i><i></i><i></i></div></div><div class="body"><span class="tag">Concept · Automation</span><h3>Lead intake pipeline</h3><p>Website and email inquiries are captured, categorised, logged to the CRM and answered with a draft for a person to approve.</p></div></article>
+  <article class="work" data-c="vis"><div class="art" aria-hidden="true"><div class="iso"><i></i><i></i><i></i></div></div><div class="body"><span class="tag">Concept · Visual content</span><h3>Product launch content kit</h3><p>A coordinated set of ad variations, short videos and product imagery, prepared for testing across channels.</p></div></article>
+  <article class="work" data-c="auto"><div class="art" aria-hidden="true"><div class="iso"><i></i><i></i><i></i></div></div><div class="body"><span class="tag">Concept · Automation</span><h3>Invoice processing desk</h3><p>Invoices are read automatically, matched against purchase records and flagged for review when something disagrees.</p></div></article>
+  <article class="work" data-c="app"><div class="art" aria-hidden="true"><div class="iso"><i></i><i></i><i></i></div></div><div class="body"><span class="tag">Concept · Web app</span><h3>Team knowledge assistant</h3><p>Staff ask questions in plain language and get answers that link back to the source policy or guide.</p></div></article>
+  <article class="work" data-c="vis"><div class="art" aria-hidden="true"><div class="iso"><i></i><i></i><i></i></div></div><div class="body"><span class="tag">Concept · Visual content</span><h3>Social content system</h3><p>Reusable templates and an approval flow that keep a brand publishing consistently in its own style.</p></div></article>
+ </div>
+</div></section>
+
+<section id="blog"><div class="wrap">
+ <div class="head"><h2>Blog and insights</h2><p class="lede">Practical thinking on putting AI to work.</p></div>
+ <div class="notebook">
+ <details class="post"><summary><span class="tag">Automation</span><h3>How to pick your first workflow to automate</h3><p>Start with a task that is frequent, predictable and cheap to check.</p><span class="more">Read article</span></summary><div class="text">
+  <p>The best first project is rarely the most ambitious one. Look for work your team repeats many times a week, that follows recognisable rules and where a mistake is easy to catch.</p>
+  <ul><li><strong>Count it.</strong> Note how often the task happens and how long it takes.</li><li><strong>Write the steps down.</strong> If two people do it differently, agree on one way first.</li><li><strong>Keep a checkpoint.</strong> Let a person approve anything that reaches a customer or moves money.</li></ul>
+  <p>Run the automation alongside the manual process for a short period, compare the results, then switch over.</p></div></details>
+ <details class="post"><summary><span class="tag">Web applications</span><h3>Build or buy: when a custom AI app makes sense</h3><p>Off-the-shelf tools are often enough. Here is how to tell when they are not.</p><span class="more">Read article</span></summary><div class="text">
+  <p>Buy when your process is common and a mature product already handles it. Build when the process is part of what sets you apart, when your data lives in several disconnected places, or when staff spend their day copying between tools.</p>
+  <p>Before committing, test the riskiest assumption with a small prototype on real examples. It costs far less to learn that the data is messy in week one than in month three.</p></div></details>
+ <details class="post"><summary><span class="tag">Visual content</span><h3>Making AI-assisted visuals that convert</h3><p>Speed helps only when each version tests a clear idea.</p><span class="more">Read article</span></summary><div class="text">
+  <p>AI makes it easy to produce many variations. Volume alone teaches you little. Change one thing at a time, such as the opening line, the image or the offer, so you can see what made the difference.</p>
+  <p>Keep a person in charge of brand voice, factual claims and usage rights, and review every asset before it goes out.</p></div></details>
+ </div>
+</div></section>
+
+<section id="inquire"><div class="wrap contact">
+ <div class="stack"><h2>Ask about our services</h2><p class="lede">Tell us what is slowing your business down. This is an inquiry only. Nothing is booked and there is no commitment.</p></div>
+ <div class="sheet">
+  <form id="form" novalidate>
+   <label>Name<input id="name" autocomplete="name" required></label>
+   <label>Work email<input id="email" type="email" autocomplete="email" required></label>
+   <label>Company<input id="company" autocomplete="organization"></label>
+   <label>Service of interest<select id="service"><option>Not sure yet</option><option>Custom web application</option><option>Workflow automation</option><option>Visual content</option><option>AI consulting</option></select></label>
+   <label class="full">What would you like help with?<textarea id="msg" rows="5" required></textarea></label>
+   <p class="full err" id="err" role="alert" hidden></p>
+   <div class="full"><button class="btn" type="submit">Prepare inquiry</button></div>
+  </form>
+  <div id="result" hidden>
+   <label style="width:100%">Your inquiry (not sent yet)<textarea id="summary" readonly></textarea></label>
+   <p id="status" role="status">Online sending is not connected yet. Copy this text and send it to SHN Studio.</p>
+   <button class="btn" id="copy" type="button">Copy inquiry</button>
+  </div>
+ </div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>SHN Studio · AI consulting and development</span><a class="link" href="#top">Back to top</a></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+let pick=()=>{};
+(function(){
+const cv=document.getElementById('scene');
+const fail=()=>{cv.hidden=true;document.getElementById('hint').textContent='3D view is not available on this device'};
+if(!window.THREE)return fail();
+let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){return fail()}
+const T=THREE,scene=new T.Scene(),cam=new T.PerspectiveCamera(32,1,.1,100);
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
+scene.add(new T.HemisphereLight(0xfff8e8,0x7a6a45,.75));
+const sun=new T.DirectionalLight(0xffffff,.65);sun.position.set(4,9,5);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6});sun.shadow.radius=4;sun.shadow.bias=-.001;scene.add(sun);
+const mat=c=>new T.MeshStandardMaterial({color:c,roughness:.8});
+const red=mat(0xc93a22),green=mat(0x2f5d3a),paper=mat(0xf6f4ea),ink=mat(0x2b2820),rose=mat(0xeaa99a),gold=mat(0xe0a51a);
+const add=(p,g,m,x=0,y=0,z=0)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o};
+function slab(w,h,d,r){const s=new T.Shape(),x=-w/2,y=-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);
+const g=new T.ExtrudeGeometry(s,{depth:d,bevelEnabled:true,bevelSize:.04,bevelThickness:.04,bevelSegments:3});g.translate(0,0,-d/2);return g}
+const table=new T.Group();scene.add(table);
+add(table,new T.CylinderGeometry(3.5,3.5,.3,64),paper,0,-.15,0);
+// web app window
+const app=new T.Group();add(app,slab(2.1,1.5,.18,.14),green,0,.85,0);add(app,slab(1.9,1,.06,.08),paper,0,.74,.15);
+[-.82,-.62,-.42].forEach((x,i)=>add(app,new T.SphereGeometry(.065,20,20),[red,gold,rose][i],x,1.42,.14));
+add(app,slab(.5,.72,.1,.06),rose,-.58,.74,.24);add(app,slab(.95,.26,.1,.06),red,.3,.97,.24);add(app,slab(.95,.28,.1,.06),gold,.3,.52,.24);
+app.position.set(-.3,0,-1.35);app.rotation.y=.12;table.add(app);
+// gears
+function gear(r,m){const g=new T.Group();add(g,new T.CylinderGeometry(r,r,.3,40),m);
+const n=Math.round(r*14);for(let i=0;i<n;i++){const a=i/n*Math.PI*2,t=add(g,new T.BoxGeometry(.24,.3,.2),m,Math.cos(a)*r,0,Math.sin(a)*r);t.rotation.y=-a}
+add(g,new T.CylinderGeometry(r*.3,r*.3,.42,32),paper);return g}
+const auto=new T.Group(),g1=gear(.72,red),g2=gear(.5,ink);g1.position.set(-.35,.2,0);g2.position.set(.9,.2,.38);auto.add(g1,g2);auto.position.set(-1.45,0,.9);table.add(auto);
+// camera
+const vis=new T.Group();add(vis,slab(1.45,.95,.6,.16),rose,0,.54,0);add(vis,slab(.5,.22,.4,.07),ink,-.3,1.14,0);
+[[.4,.28,ink,.42],[.29,.16,paper,.56],[.19,.14,green,.66]].forEach(([r,h,m,z])=>{add(vis,new T.CylinderGeometry(r,r,h,40),m,.12,.52,z).rotation.x=Math.PI/2});
+add(vis,new T.SphereGeometry(.09,20,20),red,.48,1.07,.1);vis.position.set(1.45,0,.55);vis.rotation.y=-.35;table.add(vis);
+const items={app,auto,vis};let active='auto',spin=0,vel=0,drag=null;
+pick=k=>{active=k;if(still)draw(0)};
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function size(){const w=cv.clientWidth,h=cv.clientHeight;if(!w)return;R.setSize(w,h,false);cam.aspect=w/h;const k=Math.max(1,1.35/cam.aspect);cam.position.set(0,6.1*k,10.2*k);cam.lookAt(0,.25,0);cam.updateProjectionMatrix()}
+function draw(t){if(!drag){spin+=vel;vel*=.93}table.rotation.y=spin+(still?0:Math.sin(t/2600)*.18);
+for(const k in items){const o=items[k],y=k===active?.42:0;o.position.y=still?y:o.position.y+(y-o.position.y)*.08}
+if(!still){g1.rotation.y=t/1400;g2.rotation.y=-t/1400*(10/7)+.25}R.render(scene,cam)}
+cv.onpointerdown=e=>{drag=e.clientX;vel=0;cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{if(drag===null)return;vel=(e.clientX-drag)*.008;spin+=vel;drag=e.clientX;if(still)draw(0)};
+cv.onpointerup=cv.onpointercancel=()=>drag=null;
+new ResizeObserver(()=>{size();draw(performance.now())}).observe(cv);size();
+if(!still)(function loop(t){draw(t||0);requestAnimationFrame(loop)})();
+if(!still)document.querySelectorAll('.work').forEach(c=>{c.onpointermove=e=>{if(e.pointerType!=='mouse')return;const r=c.getBoundingClientRect();c.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*16+'deg');c.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*14+'deg')};c.onpointerleave=()=>{c.style.removeProperty('--rx');c.style.removeProperty('--ry')}});
+})();
+</script>
+<script>
+const $=id=>document.getElementById(id);
+const flows={
+auto:["New leads wait hours for a first reply.","Reads each message, sorts it by intent and drafts a response.","Reviews the draft, edits if needed and sends.","Faster follow-up without adding to anyone's day."],
+app:["Customer information is scattered across spreadsheets and inboxes.","Pulls it into one application and answers questions about it.","Works from a single, current view of each customer.","More customers served without the process breaking."],
+vis:["Campaigns stall while the team waits for new creative.","Generates draft concepts and format variations.","Directs the style, picks the winners and approves.","More ideas tested and a steadier publishing rhythm."]};
+function press(group,btn){group.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===btn))}
+$('demoChips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;press($('demoChips'),b);pick(b.dataset.k);$('flow').querySelectorAll('span').forEach((s,i)=>s.textContent=flows[b.dataset.k][i])};
+$('filters').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;press($('filters'),b);document.querySelectorAll('.work').forEach(w=>w.hidden=b.dataset.f!=='all'&&w.dataset.c!==b.dataset.f)};
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{$('service').value=b.dataset.s;$('inquire').scrollIntoView();$('name').focus({preventScroll:true})});
+$('form').onsubmit=e=>{e.preventDefault();
+ const bad=['name','email','msg'].map($).find(f=>!f.value.trim()||!f.checkValidity());
+ $('err').hidden=!bad;
+ if(bad){$('err').textContent=bad.id==='email'?'Enter a valid email address, such as you@company.com.':bad.id==='name'?'Enter your name.':'Describe what you would like help with.';bad.focus();return}
+ $('summary').value=`Service inquiry for SHN Studio\n\nName: ${$('name').value.trim()}\nEmail: ${$('email').value.trim()}\nCompany: ${$('company').value.trim()||'Not given'}\nService: ${$('service').value}\n\n${$('msg').value.trim()}`;
+ $('result').hidden=false;$('copy').textContent='Copy inquiry';$('result').scrollIntoView({block:'nearest'})};
+$('copy').onclick=()=>{const fail=()=>{$('summary').select();$('status').textContent='Text selected. Press copy on your device, then send it to SHN Studio.'};
+ try{navigator.clipboard.writeText($('summary').value).then(()=>$('copy').textContent='Copied',fail)}catch(_){fail()}};
+</script>
+
+</body></html>
